@@ -16,6 +16,8 @@ Persistent Memory: Saving conversation states using SQLite Checkpointer.
 
 Message Trimming: Managing token usage by retaining relevant recent messages.
 
+Message Deletion: Removing older messages from conversation history.
+
 Repository Structure
 
 memory-in-llm/
