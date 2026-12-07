@@ -13,3 +13,77 @@ Concepts Covered
 Basic Short-Term Memory: Maintaining conversation history using LangGraph.
 
 Persistent Memory: Saving conversation states using SQLite Checkpointer.
+
+
+Repository Structure
+
+memory-in-llm/
+│
+├── stm.ipynb
+│
+├── stm_trimming.ipynb
+│
+├── 3_stm_deletion.ipynb
+│
+├── 4_stm_summarization.ipynb
+│
+├── checkpoints.sqlite
+│
+├── newcheckpoints.sqlite
+│
+└── README.md
+
+Tech Stack
+
+Python
+
+LangGraph
+
+LangChain
+
+SQLite
+
+Jupyter Notebook
+
+Installation
+
+Clone the repository:
+
+git clone https://github.com/AtharvaPandey-coder/memory-in-llm.git
+
+cd memory-in-llm
+
+Install the required dependencies:
+
+pip install -U langgraph langchain langchain-openai langgraph-checkpoint-sqlite python-dotenv
+
+SQLite Persistence
+
+Instead of using PostgreSQL, this implementation uses SQLite for persistent conversation storage.
+
+from langgraph.checkpoint.sqlite import SqliteSaver
+
+DB_URI = "checkpoints.sqlite"
+
+with SqliteSaver.from_conn_string(DB_URI) as checkpointer:
+    graph = builder.compile(checkpointer=checkpointer)
+
+SQLite stores checkpoint information in a local database file without requiring a separate database server.
+
+Key Learning Outcomes
+
+Understanding how LangGraph maintains conversational state.
+
+Understanding the role of thread_id in separating conversations.
+
+Implementing persistent memory using SQLite.
+
+Managing context windows and token limits.
+
+Understanding message trimming, deletion, and summarization.
+
+Learning Approach
+
+This repository follows the Short-Term Memory concepts taught in the CampusX Agentic AI playlist, with SQLite used as an alternative to PostgreSQL for persistence.
+
+Goal: Understand and implement practical memory-management techniques used in LLM-powered applications.
