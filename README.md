@@ -7,3 +7,9 @@ Project Overview
 LLMs do not inherently remember previous interactions between independent calls. LangGraph provides memory management through checkpointers, allowing applications to maintain conversation state across multiple interactions.
 
 In this repository, I implement different short-term memory techniques using LangGraph and SQLite.
+
+Concepts Covered
+
+Basic Short-Term Memory: Maintaining conversation history using LangGraph.
+
+Persistent Memory: Saving conversation states using SQLite Checkpointer.
