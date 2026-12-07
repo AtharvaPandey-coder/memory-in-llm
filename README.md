@@ -14,6 +14,7 @@ Basic Short-Term Memory: Maintaining conversation history using LangGraph.
 
 Persistent Memory: Saving conversation states using SQLite Checkpointer.
 
+Message Trimming: Managing token usage by retaining relevant recent messages.
 
 Repository Structure
 
